@@ -18,7 +18,7 @@ searchInput.addEventListener('keyup', function (event) {
     }
 });
 
-const BASE_URL = "uscities-microservices-btbjbebtdte6edcj.canadacentral-01.azurewebsites.net";
+const BASE_URL = "https://uscities-microservices-btbjbebtdte6edcj.canadacentral-01.azurewebsites.net";
 async function search() {
   const query = searchInput.value.trim();
   if (!query) return; // AC9: empty/whitespace-only queries never reach fetch()
@@ -51,3 +51,17 @@ function json2htmltable(data) {
     }).join('');
     return "<table><tr><th>City</th><th>State</th><th>Zips</th></tr>" + rows + "</table>";
 }
+
+var debounceTimer = null;
+searchInput.addEventListener('keyup', function (event) {
+    if (event.key === 'Enter') {
+        clearTimeout(debounceTimer);
+        search();
+        searchInput.value = ''; // clear the field after an explicit Enter search
+        return;
+    }
+    clearTimeout(debounceTimer);
+    var query = searchInput.value.trim();
+    if (query.length < 2) return; // AC5: need at least 2 characters before suggesting
+    debounceTimer = setTimeout(search, 300); // AC7: debounce ~300ms after the last keystroke
+});
