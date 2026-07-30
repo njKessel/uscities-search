@@ -65,3 +65,15 @@ searchInput.addEventListener('keyup', function (event) {
     if (query.length < 2) return; // AC5: need at least 2 characters before suggesting
     debounceTimer = setTimeout(search, 300); // AC7: debounce ~300ms after the last keystroke
 });
+
+var responsesElm = document.getElementById('responses');
+function displaySearch(data) {
+    if(!responsesElm) {
+        console.log('Error in getting "responses"');
+        return;
+    }
+    // AC1/AC2: matches found - this version only shows the raw JSON text
+    // AC3: no matches - explicit message instead of a blank/empty display
+    // textContent for now
+    responsesElm.textContent = data.length === 0 ? 'No cities found' : JSON.stringify(data, null, 2);
+}
