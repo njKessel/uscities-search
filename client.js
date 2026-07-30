@@ -38,3 +38,16 @@ async function search() {
     responses.textContent = 'Error: could not load results.'; // AC4/AC11
   }
 }
+
+function data_sanitize(v) {
+    return DOMPurify.sanitize(typeof v === 'string' ? v : '');
+}
+
+function json2htmltable(data) {
+    if (!Array.isArray(data) || data.length === 0) return "No cities found"; // AC10/AC11
+    var rows = data.map(function (c) {
+        return "<tr><td>" + data_sanitize(c.city) + "</td><td>" + data_sanitize(c.state_name) +
+        "</td><td>" + data_sanitize(c.zips) + "</td></tr>";
+    }).join('');
+    return "<table><tr><th>City</th><th>State</th><th>Zips</th></tr>" + rows + "</table>";
+}
